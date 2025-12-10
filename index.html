@@ -1,0 +1,856 @@
+<!-- Save as: impossible-menu.html -->
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Impossible Party Menu — Spooky Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;600;700&family=Nosifer&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07040a; /* darker spooky */
+        --card: #0b0910;
+        --muted: #b8a6c9;
+        --accent: #ff5f5f;
+        --glow: #7b61ff;
+        --glass: rgba(255, 255, 255, 0.03);
+        --danger: #ffb86b;
+        --card-radius: 14px;
+        --max-w: 1100px;
+        --glass-border: rgba(255, 255, 255, 0.04);
+        --text-lg: 18px;
+        --text-sm: 13px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(
+            900px 380px at 8% 12%,
+            rgba(123, 97, 255, 0.06),
+            transparent 10%
+          ),
+          radial-gradient(
+            700px 300px at 92% 78%,
+            rgba(255, 95, 95, 0.04),
+            transparent 10%
+          ),
+          var(--bg);
+        font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto,
+          Arial;
+        color: #efe8f3;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding: 28px 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--glow), var(--accent));
+        box-shadow: 0 8px 30px rgba(123, 97, 255, 0.14),
+          0 2px 6px rgba(255, 95, 95, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Nosifer", cursive;
+        font-size: 30px;
+        color: #0b0810;
+      }
+      .title {
+        line-height: 1;
+      }
+      .title h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.6px;
+      }
+      .title p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        background: transparent;
+        border: 1px solid var(--glass-border);
+        color: var(--muted);
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 13px;
+        backdrop-filter: blur(4px);
+      }
+      .btn.primary {
+        background: linear-gradient(90deg, #8a6bff, #ff7b7b);
+        color: #0b0810;
+        border: 0;
+        box-shadow: 0 10px 30px rgba(123, 97, 255, 0.16);
+      }
+
+      /* hero */
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .hero .tagline {
+        flex: 1 1 320px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          transparent
+        );
+        border-radius: 12px;
+        padding: 14px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45),
+          inset 0 -18px 60px rgba(255, 255, 255, 0.01);
+      }
+      .tagline h2 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .tagline p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .legend-time {
+        text-align: right;
+        min-width: 200px;
+        background: linear-gradient(
+          90deg,
+          rgba(123, 97, 255, 0.06),
+          rgba(255, 95, 95, 0.04)
+        );
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid var(--glass-border);
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .legend-time small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* grid cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          var(--card),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: var(--card-radius);
+        padding: 14px;
+        border: 1px solid var(--glass-border);
+        position: relative;
+        overflow: hidden;
+        min-height: 150px;
+        transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.2, 1),
+          box-shadow 0.26s ease;
+      }
+      .card:hover {
+        transform: translateY(-6px) rotate(-0.6deg);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      }
+      .card .emoji {
+        font-size: 26px;
+        display: inline-block;
+        margin-bottom: 6px;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        letter-spacing: 0.3px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .items {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .dish {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01),
+          transparent
+        );
+        border: 1px dashed rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .dish:hover {
+        transform: translateX(6px) scale(1.01);
+      }
+      .dish .left {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .dish .tag {
+        font-size: 20px;
+      }
+      .dish .name {
+        font-weight: 700;
+      }
+      .dish .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .order {
+        background: transparent;
+        border: 0;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 800;
+        cursor: pointer;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      /* spooky accents */
+      .spider {
+        position: absolute;
+        right: -28px;
+        top: -28px;
+        opacity: 0.06;
+        transform: rotate(12deg);
+        font-size: 200px;
+        pointer-events: none;
+      }
+
+      footer {
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      /* modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.84));
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 120;
+        padding: 18px;
+        backdrop-filter: blur(4px);
+      }
+      .modal {
+        width: 100%;
+        max-width: 680px;
+        background: linear-gradient(180deg, #070510, #151018);
+        border-radius: 12px;
+        padding: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        box-shadow: 0 28px 100px rgba(0, 0, 0, 0.8);
+      }
+      .modal h3 {
+        margin-top: 0;
+        font-size: 18px;
+      }
+      .modal .danger {
+        color: var(--danger);
+        font-weight: 800;
+      }
+      .close-btn {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /* fog animation */
+      .fog {
+        pointer-events: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 0;
+        mix-blend-mode: screen;
+        opacity: 0.06;
+        background: radial-gradient(
+            700px 200px at 10% 20%,
+            rgba(123, 97, 255, 0.08),
+            transparent 8%
+          ),
+          radial-gradient(
+            600px 180px at 85% 80%,
+            rgba(255, 95, 95, 0.06),
+            transparent 6%
+          );
+        animation: drift 20s linear infinite;
+      }
+      @keyframes drift {
+        0% {
+          transform: translateX(-6%);
+        }
+        50% {
+          transform: translateX(6%);
+        }
+        100% {
+          transform: translateX(-6%);
+        }
+      }
+
+      /* poster banner (visible by default) */
+      .poster-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 12px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 95, 95, 0.08),
+          rgba(123, 97, 255, 0.06)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        margin-bottom: 12px;
+      }
+      .top-bats {
+        font-size: 16px;
+        opacity: 0.8;
+      }
+
+      /* accessibility focus */
+      .show-focus :focus {
+        outline: 3px solid rgba(123, 97, 255, 0.18);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+
+      /* responsive tweaks */
+      @media (max-width: 820px) {
+        body {
+          padding: 20px 12px;
+        }
+        .logo {
+          width: 64px;
+          height: 64px;
+        }
+        .title h1 {
+          font-size: 17px;
+        }
+        .grid {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 12px;
+        }
+        .card {
+          min-height: 140px;
+          padding: 12px;
+        }
+      }
+      @media (max-width: 520px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .hero {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .legend-time {
+          text-align: left;
+          min-width: unset;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          padding-bottom: 80px;
+        }
+        .poster-banner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="fog" aria-hidden="true"></div>
+
+    <div class="wrap" id="app">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">☠️</div>
+          <div class="title">
+            <h1>THE IMPOSSIBLE PARTY MENU</h1>
+            <p>99% log ne mana kiya • 1% brave logon ke liye</p>
+          </div>
+        </div>
+
+        <div class="controls" role="toolbar" aria-label="niyantran">
+          <!-- Only spooky, no toggles -->
+          <button class="btn primary" title="Party ka mood">
+            🔮 Spooky Night
+          </button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="legend-time" aria-hidden="false">
+          <div>📅 <strong>30th February</strong></div>
+          <small>🕰️ 25:00</small>
+          <div style="margin-top: 6px; color: var(--muted); font-size: 12px">
+            Jagah: Kahin legend aur reality ke beech
+          </div>
+        </div>
+      </section>
+
+      <div class="poster-banner" id="posterBanner">
+        <div>
+          <div style="font-family: 'Nosifer', cursive; font-size: 24px">
+            🎪 THE IMPOSSIBLE PARTY
+          </div>
+          <div style="font-weight: 800">
+            30th Feb • 25:00 • Himmat leke aana
+          </div>
+        </div>
+        <div style="text-align: right">
+          <div class="top-bats">🦇🕸️🕷️</div>
+          <div style="font-size: 12px; color: var(--muted)">
+            Entry: 1 brave soul ya 2 darpok dost
+          </div>
+        </div>
+      </div>
+
+      <main>
+        <div class="grid" id="menuGrid" aria-live="polite">
+          <!-- Cards injected by JS -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal -->
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal" role="document">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+          "
+        >
+          <div>
+            <h3 id="modalTitle">Dish</h3>
+            <p id="modalDesc" style="color: var(--muted)"></p>
+          </div>
+          <div>
+            <button class="close-btn" id="modalClose" aria-label="Band karo">
+              ✖
+            </button>
+          </div>
+        </div>
+        <hr
+          style="
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin: 12px 0;
+          "
+        />
+        <div
+          style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"
+        >
+          <div class="danger">⚠️ Chef ki Warning:</div>
+          <div id="modalWarning" style="color: var(--muted)"></div>
+        </div>
+        <div
+          style="
+            margin-top: 14px;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+          "
+        >
+          <button class="btn" id="modalCancel">Band Karo</button>
+          <button class="btn primary" id="modalOrder">
+            Order kare agar himmat hai
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ------------------------
+   Menu data (Hinglish content)
+   ------------------------ */
+      const menu = [
+        {
+          section: "STARTERS — Risk le warna miss kar dege",
+          emoji: "⭐",
+          items: [
+            {
+              name: "Machhar Brain Tikka",
+              emoji: "🦟",
+              desc: "Chhota, par spice full. Magnifier optional.",
+              warning:
+                "12 ghante tak kaan mein ajooba sa awaz aa sakta hai. Meeting se pehle mat khao.",
+            },
+            {
+              name: "Chipkali Wing Fry",
+              emoji: "🦎",
+              desc: "Har angle se crunchy. Marinade: secrets + himmat.",
+              warning: "Poonch chhedna mana hai. Bahut hot.",
+            },
+            {
+              name: "Cockroach Spring Rolls",
+              emoji: "🪳",
+              desc: "Extra crunch alert ke saath.",
+              warning: "Eye contact ke baad crunchy rehna guarantee nahi.",
+            },
+            {
+              name: "Keede-Makode Chaat",
+              emoji: "🐛",
+              desc: "Tangy-spicy, chhote pieces — spice magnifier diya jayega.",
+              warning: "Kuch pieces bhagna chahenge. Fork use karo.",
+            },
+            {
+              name: "Whisker Sticks",
+              emoji: "🐾",
+              desc: "Cat-approved, human thoda confused.",
+              warning:
+                "Mouth mein purr ho sakta hai. Pet consent alag se nahi.",
+            },
+          ],
+        },
+        {
+          section: "MAIN COURSE — Sirf himmatwale",
+          emoji: "🍛",
+          items: [
+            {
+              name: "Machhli Paya Handi",
+              emoji: "🐟",
+              desc: "Bone-in, fin-out. Drama included.",
+              warning: "Haddi experience ka hissa hai.",
+            },
+            {
+              name: "Titar-Batar Masala",
+              emoji: "🦃",
+              desc: "Recipe koi nahi janta. Good luck.",
+              warning: "Sapno mein recipe dikh sakti hai.",
+            },
+            {
+              name: "Kauwa Black Biryani",
+              emoji: "🦅",
+              desc: "Naturally jet-black — mood strong.",
+              warning: "Black coffee aur dark humor se acchi jodi.",
+            },
+            {
+              name: "Lizard Lasagna",
+              emoji: "🦎",
+              desc: "Bravery ke layers, cheese of courage.",
+              warning: "Heavy machinery operate mat karna after.",
+            },
+            {
+              name: "Frog Pulao",
+              emoji: "🐸",
+              desc: "Seedha dil mein jump karta hai (kabhi napkin pe bhi).",
+              warning: "Plate se kud ja sakta hai agar bore ho.",
+            },
+          ],
+        },
+        {
+          section: "SNACKS — Light khaoge ya life?",
+          emoji: "🍿",
+          items: [
+            {
+              name: "Ant-Spiced Nachos",
+              emoji: "🐜",
+              desc: "Har bite mein tik-tik sound.",
+              warning: "Crunch dramatic echo karega.",
+            },
+            {
+              name: "Snail Popcorn",
+              emoji: "🐌",
+              desc: "Slow cook, fast vanish.",
+              warning: "Time thoda bend ho sakta hai.",
+            },
+            {
+              name: "Mosquito Momos",
+              emoji: "🦟",
+              desc: "Weight: 0.0001 kg — practically hawa.",
+              warning: "Net saath leke ao.",
+            },
+            {
+              name: "Red-Ant Pakoda",
+              emoji: "🐜",
+              desc: "Nature ka spicy.",
+              warning: "Spice guardian aa sakta hai.",
+            },
+          ],
+        },
+        {
+          section: "DRINKS — Piyo, par dhyaan se",
+          emoji: "🍹",
+          items: [
+            {
+              name: "Kauwa Cola",
+              emoji: "🐦",
+              desc: "Black — jaise past.",
+              warning: "Yaadein stain ho sakti hain.",
+            },
+            {
+              name: "Firefly Glow-Juice",
+              emoji: "🦚",
+              desc: "Andhere mein glow karega.",
+              warning: "Nightlight ke roop mein car chalaana mana.",
+            },
+            {
+              name: "Chipkali Soda Fizz",
+              emoji: "🦎",
+              desc: "Bubbles with attitude.",
+              warning: "Thoda attitude adjust karega.",
+            },
+            {
+              name: "Titar-Batar Sharbat",
+              emoji: "🦃",
+              desc: "Taste unpredictable.",
+              warning: "Har sip alag taste de sakta hai.",
+            },
+          ],
+        },
+        {
+          section: "DESSERTS — Meetha ya defeat?",
+          emoji: "🍰",
+          items: [
+            {
+              name: "Madhumakkhi Rasgulle",
+              emoji: "🐝",
+              desc: "Honey-dipped, sting-ready.",
+              warning: "Allergic ho to avoid.",
+            },
+            {
+              name: "Chipkali Rabdi",
+              emoji: "🦎",
+              desc: "Slippery & sweet.",
+              warning: "Slippery surfaces se zyada masti.",
+            },
+            {
+              name: "Frog Gulab Jamun",
+              emoji: "🐸",
+              desc: "Melts aur kabhi-kabhi hop karta hai.",
+              warning: "Coffee mein kudne ki koshish karega.",
+            },
+            {
+              name: "Spiderweb Cheesecake",
+              emoji: "🕸️",
+              desc: "Sticky perfection.",
+              warning: "Artisanal web thoda sticky hi rahega.",
+            },
+            {
+              name: "Anthill Brownie",
+              emoji: "🐜",
+              desc: "Naturally aerated.",
+              warning: "Closed box mein dobara heat mat karna.",
+            },
+          ],
+        },
+      ];
+
+      /* ------------------------
+   Helpers & DOM
+   ------------------------ */
+      const grid = document.getElementById("menuGrid");
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalWarning = document.getElementById("modalWarning");
+
+      function createCard(section) {
+        const card = document.createElement("section");
+        card.className = "card";
+        card.innerHTML = `
+    <div class="spider" aria-hidden="true">🕸️</div>
+    <div class="emoji" aria-hidden="true">${section.emoji}</div>
+    <h3>${section.section}</h3>
+    <p class="muted">Dish pe click karo — chef ki warning dikhegi</p>
+    <div class="items"></div>
+  `;
+        const itemsWrap = card.querySelector(".items");
+
+        section.items.forEach((item) => {
+          const dish = document.createElement("div");
+          dish.className = "dish";
+          dish.tabIndex = 0;
+          dish.setAttribute("role", "button");
+          dish.setAttribute("aria-label", item.name + " — " + item.desc);
+          dish.innerHTML = `
+      <div class="left">
+        <div class="tag" aria-hidden="true">${item.emoji}</div>
+        <div>
+          <div class="name">${item.name}</div>
+          <div class="meta">${item.desc}</div>
+        </div>
+      </div>
+      <div>
+        <button class="order" data-name="${escapeHtml(
+          item.name
+        )}">Order</button>
+      </div>
+    `;
+
+          // click anywhere on dish -> open modal
+          dish.addEventListener("click", (e) => {
+            openDishModal(item);
+          });
+          // keyboard accessibility
+          dish.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") openDishModal(item);
+          });
+
+          itemsWrap.appendChild(dish);
+        });
+
+        return card;
+      }
+
+      function renderMenu() {
+        grid.innerHTML = "";
+        menu.forEach((sec) => grid.appendChild(createCard(sec)));
+      }
+
+      function openDishModal(item) {
+        modalTitle.textContent = `${item.emoji}  ${item.name}`;
+        modalDesc.textContent = item.desc || "";
+        modalWarning.textContent =
+          item.warning || "Koi warning nahi — enjoy karo responsibly.";
+        modalBackdrop.style.display = "flex";
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        // trap focus (basic)
+        setTimeout(() => document.getElementById("modalCancel").focus(), 120);
+      }
+
+      function closeModal() {
+        modalBackdrop.style.display = "none";
+        modalBackdrop.setAttribute("aria-hidden", "true");
+      }
+
+      /* tiny helper to avoid XSS through dataset (safe since internal) */
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[m])
+        );
+      }
+
+      /* ------------------------
+   Events
+   ------------------------ */
+      document
+        .getElementById("modalClose")
+        .addEventListener("click", closeModal);
+      document
+        .getElementById("modalCancel")
+        .addEventListener("click", closeModal);
+      document
+        .getElementById("modalBackdrop")
+        .addEventListener("click", (e) => {
+          if (e.target === modalBackdrop) closeModal();
+        });
+
+      document.getElementById("modalOrder").addEventListener("click", () => {
+        // playful confirmation in Hinglish
+        alert(
+          "Order placed! Chef tumhari himmat check karega aur phir dish banega. 🎩"
+        );
+        closeModal();
+      });
+
+      /* initial render */
+      renderMenu();
+
+      /* accessibility: show focus outlines on tab */
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") document.body.classList.add("show-focus");
+      });
+    </script>
+  </body>
+</html>
